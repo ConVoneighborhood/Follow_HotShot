@@ -1,0 +1,64 @@
+/**
+ * Brand + site config. Everything Minister Mcneece still has to send is marked TODO(brand).
+ * Change it here and it updates across the site.
+ */
+export const site = {
+  name: "Follow Hotshot",
+  tagline: "Vlogs, travel, animation and music. On a channel nobody can take down.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://follow-hotshot.vercel.app",
+  instagram: "Followhotshots",
+  contactEmail: "", // TODO(brand): public contact / DMCA email
+  // TODO(brand): fill in real profile URLs. Empty ones are hidden.
+  socials: [
+    { label: "Instagram", href: "https://www.instagram.com/Followhotshots", channel: "instagram" },
+    { label: "TikTok", href: "", channel: "tiktok" },
+    { label: "X", href: "", channel: "x" },
+    { label: "Kick", href: "", channel: "kick" },
+    { label: "Twitch", href: "", channel: "twitch" },
+    { label: "Discord", href: "", channel: "discord" },
+    { label: "Telegram", href: "", channel: "telegram" },
+  ],
+  // TODO(brand): Member prices. null shows "Price coming soon".
+  prices: {
+    memberMonthly: null as number | null,
+    memberAnnual: null as number | null,
+  },
+};
+
+export const mainNav = [
+  { href: "/vlogs", label: "Vlogs" },
+  { href: "/travel", label: "Travel" },
+  { href: "/animation", label: "Animation" },
+  { href: "/music", label: "Music" },
+  { href: "/live", label: "Live" },
+  { href: "/shop", label: "Shop" },
+];
+
+export const legalNav = [
+  { href: "/terms", label: "Terms" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/refunds", label: "Refunds & cancellation" },
+  { href: "/dmca", label: "DMCA / takedown" },
+  { href: "/report", label: "Report content" },
+  { href: "/zero-tolerance", label: "Zero-tolerance policy" },
+  { href: "/2257", label: "18 U.S.C. 2257" },
+];
+
+/** Add UTM tags to an outbound link so the dashboard can credit the channel. */
+export function withUtm(href: string, source: string, medium = "link", campaign = "site") {
+  if (!href) return href;
+  try {
+    const u = new URL(href);
+    u.searchParams.set("utm_source", source);
+    u.searchParams.set("utm_medium", medium);
+    u.searchParams.set("utm_campaign", campaign);
+    return u.toString();
+  } catch {
+    return href;
+  }
+}
+
+export function formatPrice(cents: number | null | undefined) {
+  if (cents == null) return null;
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
+}
