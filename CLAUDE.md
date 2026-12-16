@@ -1,0 +1,91 @@
+# Follow Hotshot — Website Build Brief
+
+Client: **Follow Hotshot** (always write his name this way, not "HotShot" or "Hotshot").
+Built by: ConVo Neighborhood (CVN). Owner contact: Minister Mcneece.
+Source: "Hotshot Platform & Workstation — System Blueprint" (CVN doc).
+
+## What we're building
+A platform he owns, like a small Netflix: free vlog/travel/animation/music content up front, a paid Member tier, and an age-verified Adult VIP tier. Plus scheduled live streams, an admin panel, and a metrics dashboard.
+
+Background: his YouTube channels were banned and that content is lost. Nothing on this site should depend on a platform that can ban him.
+
+## Stack (decided)
+- Code: GitHub repo; hosting: Vercel
+- Domain: Hostinger (domain only; his current site lives on Hostinger and is being rebuilt)
+- Auth + database: Supabase (register/login for him, members, and the CVN team)
+- Payments: CCBill or Segpay hosted checkout (adult-friendly). Keep the other approved as backup.
+- Video: separate video host/CDN for streaming + cold object storage archive (different company) + his home NAS
+- Every host (site, video, archive) must allow legal adult content in its acceptable use policy, in writing. Confirm Vercel's and Supabase's policies before the adult section goes live; if they don't allow it, the adult section is served from an adult-friendly host.
+
+## Access tiers
+| Tier | Who | Includes |
+|---|---|---|
+| Free | Anyone | Vlog/travel clips, animation, music, live schedule, email signup |
+| Member | Signed-in, paid | Full vlogs and travel series, behind the scenes, no ads |
+| Adult VIP | Paid + age-verified 18+ | Adult library, adult live streams, pay-per-view, direct messages |
+
+Plans: monthly, annual, plus one-time pay-per-view purchases. Prices TBD.
+
+## Pages / features
+Public (safe for work only — no explicit thumbnails, previews, or homepage images):
+- Home, Vlogs, Travel, Animation, Music, Live calendar, Shop (products also go to Instagram @Followhotshots shop tags)
+- Branded link page on his domain (replaces Linktree)
+- Email signup; pricing/join page
+- Legal: Terms, Privacy, Refund & cancellation, DMCA/takedown, abuse/non-consensual content report form, zero-tolerance policy, 18 U.S.C. 2257 notice page
+
+Members:
+- Register/login (Supabase), account page, subscription status
+- Member library; VIP library (gated by payment + age verification)
+- Live player (VIP player for adult segments), live chat, tips, pay-per-view rooms
+
+Admin (him + CVN team):
+- Upload videos, set tier, schedule releases and live streams
+- Metrics dashboard
+- 2257 records area (restricted; custodian of records)
+
+## Payments wiring
+- Hosted checkout only — card data never touches our server.
+- Webhooks from CCBill/Segpay turn access on/off instantly on payment, renewal, cancellation, chargeback.
+- Merchant approval requires the compliance pages to be live first.
+
+## Compliance (adult section cannot launch until all done)
+- Third-party age verification (ID or face age estimation) before entering the adult section
+- Location check: stricter states/countries get the right verification or are blocked
+- ID + signed consent/model release for every performer (including him), consent per video, revocable
+- 2257 records with a named custodian of records
+- LLC + business bank account
+- Adult-industry attorney sign-off before launch
+
+## Live streaming
+- Scheduled on site calendar; email + Discord/Telegram alerts 24h and 15 min before
+- OBS → site live player; restream service copies safe-for-work segments to Kick/Twitch/Instagram (never YouTube)
+- Adult segment only on site VIP player (and adult cam platforms); outside feeds end with a "continue on my site" screen
+- Recordings auto-save to archive and become VIP replays
+
+## Tracking + dashboard
+- UTM tag on every outbound link, by channel (Instagram, TikTok, X, Reddit, Kick/Twitch, cam platforms, email, Discord/Telegram)
+- Dashboard metrics: visitors by channel, free-to-paid conversion, MRR, churn, revenue per subscriber, watch time/completion, live attendance + revenue, email list growth
+- Designed for a 10-minute Monday review; later packaged as a "Creator Growth Audit" service for other creators
+
+## Video storage rules (3-2-1)
+- Raw files uploaded to archive the same day they're filmed
+- Archive and streaming host with different companies
+- Versioning + deletion lock on archive
+- Naming: `YYYY-MM-DD_type_title` (type = vlog, travel, adult, live)
+
+## Build order
+1. **Foundation:** domain, hosts confirmed, repo + Vercel + Supabase, archive set up
+2. **Free site live:** brand design, content pages, free tier, email list, link page, UTM tracking. Gate: safe for work + archive working
+3. **Paid + adult launch:** member accounts, CCBill/Segpay, age verification, 2257 + policy pages, VIP library. Gate: attorney sign-off + processor approval
+4. **Live + dashboard:** live calendar, OBS/restream, VIP live player, metrics dashboard
+
+Start with phase 1–2: the safe-for-work public site with Supabase login.
+
+## Connected services (set up 2026-12-16)
+- GitHub repo: ConVoneighborhood/Follow_HotShot (branch: main)
+- Vercel project: `follow-hotshot` (team ConVo Neighborhood), linked to this repo — every push to main deploys
+- Supabase project: `follow-hotshot` (ref tykqqjghszttkqthacfl, region us-east-2)
+- Vercel env vars already set (production, preview, development):
+  - NEXT_PUBLIC_SUPABASE_URL=https://tykqqjghszttkqthacfl.supabase.co
+  - NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (publishable, client-safe; also in Supabase dashboard → API keys)
+- Never commit secret/service-role keys; set them in Vercel env vars only.
