@@ -89,3 +89,8 @@ Start with phase 1–2: the safe-for-work public site with Supabase login.
   - NEXT_PUBLIC_SUPABASE_URL=https://tykqqjghszttkqthacfl.supabase.co
   - NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (publishable, client-safe; also in Supabase dashboard → API keys)
 - Never commit secret/service-role keys; set them in Vercel env vars only.
+
+## Build status
+- 2026-12-16: Phase 1–2 site live on Vercel (Next.js 16, Tailwind 4, Supabase SSR auth). Schema in `supabase/migrations/` (profiles w/ tier+role, email_signups w/ UTM, videos, live_events, products, content_reports; RLS on all).
+- Brand placeholders: search `TODO(brand)` (lib/site.ts, logo, hero photo). Legal drafts: search `TODO(legal)`; pages show a "draft pending legal review" banner.
+- Not built yet: admin panel (add content via Supabase Table Editor for now), payments/webhooks, VIP/adult (phase 3), live player + dashboard (phase 4).
