@@ -93,4 +93,7 @@ Start with phase 1–2: the safe-for-work public site with Supabase login.
 ## Build status
 - 2026-12-16: Phase 1–2 site live on Vercel (Next.js 16, Tailwind 4, Supabase SSR auth). Schema in `supabase/migrations/` (profiles w/ tier+role, email_signups w/ UTM, videos, live_events, products, content_reports; RLS on all).
 - Brand placeholders: search `TODO(brand)` (lib/site.ts, logo, hero photo). Legal drafts: search `TODO(legal)`; pages show a "draft pending legal review" banner.
-- Not built yet: admin panel (add content via Supabase Table Editor for now), payments/webhooks, VIP/adult (phase 3), live player + dashboard (phase 4).
+- Subscriber area `/watch` (built, locked): 18+ disclaimer (proxy forces it before any /watch page; cookie `fh_18`, also saved to profiles.adult_confirmed_at) → SFW landing with plans → Login/Register (Google + email) → Netflix-style library `/watch/library` + player `/watch/v/[slug]` from `vip_videos` (RLS: VIP tier or staff only). Library stays closed to subscribers until env `ADULT_SECTION_ENABLED=true`; staff can preview. The disclaimer is a click-through, NOT legal age verification — add a third-party AV provider before opening.
+- Store: `products` (category music/apparel/book) + `product_variants` (eBook = digital, Paperback/Hardcover = physical, each with its own price + buy_url). Checkout/print-on-demand provider not chosen yet; buy_url links out.
+- Not built yet: admin panel (add content via Supabase Table Editor for now), payments/webhooks, third-party age verification, live player + dashboard (phase 4).
+- Owner actions: enable Google provider in Supabase (Auth → Providers) with a Google OAuth client; add the production domain to Supabase Auth → URL configuration.

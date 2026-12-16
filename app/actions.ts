@@ -74,11 +74,11 @@ export async function signUp(_prev: FormState, form: FormData): Promise<FormStat
     password,
     options: {
       data: displayName ? { display_name: displayName } : undefined,
-      emailRedirectTo: `${await siteOrigin()}/auth/confirm?next=/account`,
+      emailRedirectTo: `${await siteOrigin()}/auth/confirm?next=${encodeURIComponent(safeNext(form.get("next")))}`,
     },
   });
   if (error) return { ok: false, message: error.message };
-  if (data.session) redirect("/account");
+  if (data.session) redirect(safeNext(form.get("next")));
   return { ok: true, message: `Check ${email} for a link to confirm your account.` };
 }
 

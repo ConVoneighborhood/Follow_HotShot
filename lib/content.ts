@@ -25,14 +25,55 @@ export type LiveEvent = {
   platforms: string[];
 };
 
+export type ProductCategory = "music" | "apparel" | "book" | "other";
+
+export type Variant = {
+  id: string;
+  label: string;
+  kind: "digital" | "physical";
+  price_cents: number | null;
+  buy_url: string | null;
+  sort_order: number;
+};
+
 export type Product = {
   id: string;
+  slug: string | null;
   name: string;
   description: string | null;
+  category: ProductCategory;
   price_cents: number | null;
   image_url: string | null;
   buy_url: string | null;
+  product_variants: Variant[];
 };
+
+export const productCategories: { key: ProductCategory | "all"; label: string }[] = [
+  { key: "all", label: "All Products" },
+  { key: "book", label: "Books" },
+  { key: "apparel", label: "T-Shirts" },
+  { key: "music", label: "Music" },
+];
+
+const PRODUCT_COLS =
+  "id, slug, name, description, category, price_cents, image_url, buy_url, product_variants(id, label, kind, price_cents, buy_url, sort_order)";
+
+function sortVariants(p: Product): Product {
+  return { ...p, product_variants: [...(p.product_variants ?? [])].sort((a, b) => a.sort_order - b.sort_order) };
+}
+
+/** Lowest price across a product and its variants, for "from $X" labels. */
+export function fromPrice(p: Product) {
+  const prices = [p.price_cents, ...p.product_variants.map((v) => v.price_cents)].filter((n): n is number => n != null);
+  return prices.length ? Math.min(...prices) : null;
+}
+
+export async function getProduct(slug: string): Promise<Product | null> {
+  const db = createPublicClient();
+  if (!db) return null;
+  const { data } = await db.from("products").select(PRODUCT_COLS).eq("slug", slug).maybeSingle();
+  return data ? sortVariants(data as Product) : null;
+}
 
 const VIDEO_COLS = "id, slug, title, description, category, tier, thumbnail_url, duration_seconds, published_at";
 
@@ -60,15 +101,14 @@ export async function getUpcomingLive(limit = 20): Promise<LiveEvent[]> {
   return (data as LiveEvent[]) ?? [];
 }
 
-export async function getProducts(): Promise<Product[]> {
+export async function getProducts(category?: ProductCategory): Promise<Product[]> {
   const db = createPublicClient();
   if (!db) return [];
-  const { data, error } = await db
-    .from("products")
-    .select("id, name, description, price_cents, image_url, buy_url")
-    .order("sort_order");
+  let q = db.from("products").select(PRODUCT_COLS).order("sort_order");
+  if (category) q = q.eq("category", category);
+  const { data, error } = await q;
   if (error) console.error("getProducts", error.message);
-  return (data as Product[]) ?? [];
+  return ((data as Product[]) ?? []).map(sortVariants);
 }
 
 export const categories: Record<

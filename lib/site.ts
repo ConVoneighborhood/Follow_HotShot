@@ -22,16 +22,20 @@ export const site = {
   prices: {
     memberMonthly: null as number | null,
     memberAnnual: null as number | null,
+    vipMonthly: null as number | null, // TODO(brand): subscriber price in cents, e.g. 1999
+    vipAnnual: null as number | null,
   },
 };
 
 export const mainNav = [
+  { href: "/watch", label: "Watch Now" },
   { href: "/vlogs", label: "Vlogs" },
   { href: "/travel", label: "Travel" },
   { href: "/animation", label: "Animation" },
   { href: "/music", label: "Music" },
   { href: "/live", label: "Live" },
   { href: "/shop", label: "Shop" },
+  { href: "/bio", label: "Bio" },
 ];
 
 export const legalNav = [

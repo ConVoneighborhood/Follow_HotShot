@@ -14,20 +14,21 @@ export function LoginForm({ next, error }: { next?: string; error?: string }) {
       <Field label="Email"><input name="email" type="email" required autoComplete="email" className={inputCls} /></Field>
       <Field label="Password"><input name="password" type="password" required autoComplete="current-password" className={inputCls} /></Field>
       <Notice state={state} />
-      <button disabled={pending} className={btnCls}>{pending ? "Signing in…" : "Sign in"}</button>
+      <button disabled={pending} className={btnCls}>{pending ? "Logging in…" : "Login"}</button>
       <div className="flex justify-between text-sm text-mute">
         <Link href="/forgot-password" className="hover:text-paper">Forgot password?</Link>
-        <Link href="/signup" className="hover:text-paper">Create an account</Link>
+        <Link href={`/signup${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="hover:text-paper">New here? Register</Link>
       </div>
     </form>
   );
 }
 
-export function SignupForm() {
+export function SignupForm({ next }: { next?: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(signUp, null);
   if (state?.ok) return <Notice state={state} />;
   return (
     <form action={action} className="space-y-4">
+      <input type="hidden" name="next" value={next ?? "/account"} />
       <Field label="Display name (optional)"><input name="display_name" maxLength={40} autoComplete="nickname" className={inputCls} /></Field>
       <Field label="Email"><input name="email" type="email" required autoComplete="email" className={inputCls} /></Field>
       <Field label="Password (8+ characters)"><input name="password" type="password" required minLength={8} autoComplete="new-password" className={inputCls} /></Field>
@@ -36,8 +37,8 @@ export function SignupForm() {
         <span>I agree to the <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>.</span>
       </label>
       <Notice state={state} />
-      <button disabled={pending} className={btnCls}>{pending ? "Creating account…" : "Create account"}</button>
-      <p className="text-center text-sm text-mute">Already have one? <Link href="/login" className="underline hover:text-paper">Sign in</Link></p>
+      <button disabled={pending} className={btnCls}>{pending ? "Creating account…" : "Register"}</button>
+      <p className="text-center text-sm text-mute">Already have an account? <Link href={`/login${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="underline hover:text-paper">Login</Link></p>
     </form>
   );
 }

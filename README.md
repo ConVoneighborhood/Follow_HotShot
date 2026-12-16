@@ -28,8 +28,10 @@ npm run dev
 Insert rows in Supabase → Table Editor:
 - `videos`: `slug`, `title`, `category` (vlog/travel/animation/music/…), `tier` (free/member), `thumbnail_url`, `video_url`, `published_at` (set it to publish)
 - `live_events`: `title`, `starts_at`, `platforms`
-- `products`: `name`, `price_cents`, `image_url`, `buy_url`
+- `products`: `name`, `slug`, `category` (book/apparel/music), `image_url`
+- `product_variants`: one row per format, e.g. `eBook` (kind `digital`), `Paperback` / `Hardcover` (kind `physical`), each with `price_cents` and `buy_url`
+- `vip_videos` (subscriber library): `slug`, `title`, `collection` (row name), `thumbnail_url`, `video_url` (MP4 or HLS .m3u8 from the video host), `featured`, `published_at`
 
 To make someone staff: set `profiles.role` to `admin` or `team`.
 
-The adult/VIP section is **not** in this codebase and stays out until compliance is complete (see CLAUDE.md).
+The subscriber library (`/watch`) is behind an 18+ disclaimer, login and VIP tier, and stays closed until `ADULT_SECTION_ENABLED=true` is set in Vercel. Don't set it until age verification, 2257 records, attorney sign-off and processor approval are done (see CLAUDE.md).

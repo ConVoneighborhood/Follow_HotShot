@@ -21,10 +21,11 @@ export function Notice({ state }: { state: { ok: boolean; message: string } | nu
   );
 }
 
-export function AuthShell({ title, children }: { title: string; children: React.ReactNode }) {
+export function AuthShell({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-md px-4 py-16">
       <h1 className="display text-5xl">{title}</h1>
+      {subtitle && <p className="mt-3 text-mute">{subtitle}</p>}
       <div className="mt-8 rounded-3xl border border-line bg-ink-2 p-6 sm:p-8">{children}</div>
     </div>
   );

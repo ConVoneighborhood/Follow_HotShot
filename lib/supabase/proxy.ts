@@ -1,11 +1,21 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { SUPABASE_KEY, SUPABASE_URL, supabaseConfigured } from "./env";
+import { ADULT_COOKIE } from "@/lib/adult";
 
 const PROTECTED = ["/account"];
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"] as const;
 
 export async function updateSession(request: NextRequest) {
+  // 18+ disclaimer comes before anything in the subscriber area.
+  const p = request.nextUrl.pathname;
+  if ((p === "/watch" || p.startsWith("/watch/")) && p !== "/watch/disclaimer" && request.cookies.get(ADULT_COOKIE)?.value !== "1") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/watch/disclaimer";
+    url.search = `?next=${encodeURIComponent(p + request.nextUrl.search)}`;
+    return NextResponse.redirect(url);
+  }
+
   let response = NextResponse.next({ request });
 
   if (supabaseConfigured) {
