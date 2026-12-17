@@ -37,25 +37,11 @@ export default async function Home() {
 
   return (
     <>
-      {/* Hero: Follow Hotshot himself */}
-      <section className="relative overflow-hidden border-b border-line">
-        <Img src="/brand/hotshot-green.jpg" alt="Follow Hotshot" className="absolute inset-0 h-full w-full object-cover object-top md:left-auto md:w-1/2" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10 md:bg-gradient-to-r md:from-ink md:via-ink md:via-50% md:to-ink/0" />
-        <div className="relative mx-auto flex min-h-[82vh] max-w-7xl flex-col justify-end px-4 pb-14 pt-24 sm:px-6 md:min-h-[78vh] md:justify-center">
-          <span className="mb-5 w-fit rounded-full bg-black/80 px-5 py-2 text-base font-semibold text-gold">Coming soon</span>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-gold">Travel influencer · Recording artist · Entrepreneur</p>
-          <h1 className="display text-[19vw] leading-[0.85] sm:text-[9rem] lg:text-[11rem]">
-            Follow<br />
-            <span className="text-hot">Hotshot</span>
-          </h1>
-          <p className="mt-6 max-w-lg text-lg text-paper/85 sm:text-xl">
-            Raw, addictive content from across the globe. Uncensored uploads, signature merch and music, on his own platform.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/watch" className="rounded-full bg-hot px-7 py-3.5 font-semibold text-ink hover:bg-hot-2">Watch Now</Link>
-            <Link href="/shop" className="rounded-full border border-paper/40 px-7 py-3.5 font-semibold hover:border-paper">Shop</Link>
-          </div>
-        </div>
+      {/* Top: the Push button graphic from the original site, tap to enter */}
+      <section className="border-b border-line bg-[#668fbf]">
+        <Link href="/watch" aria-label="Push the button: instant access to uncensored POV content" className="group mx-auto block max-w-3xl active:scale-[0.99]">
+          <Img src="/brand/push-the-button.jpg" alt="Push the button: instant access to uncensored POV content" className="w-full" />
+        </Link>
       </section>
 
       {/* Uncensored teaser: image is pre-blurred on disk */}
