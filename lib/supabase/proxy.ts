@@ -7,11 +7,12 @@ const PROTECTED = ["/account"];
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"] as const;
 
 export async function updateSession(request: NextRequest) {
-  // 18+ disclaimer comes before anything in the subscriber area.
+  // The 18+ question is the first thing anyone sees, on every page.
   const p = request.nextUrl.pathname;
-  if ((p === "/watch" || p.startsWith("/watch/")) && p !== "/watch/disclaimer" && request.cookies.get(ADULT_COOKIE)?.value !== "1") {
+  const exempt = p === "/age" || p.startsWith("/auth/") || p === "/report" || p === "/robots.txt" || p === "/sitemap.xml";
+  if (!exempt && request.cookies.get(ADULT_COOKIE)?.value !== "1") {
     const url = request.nextUrl.clone();
-    url.pathname = "/watch/disclaimer";
+    url.pathname = "/age";
     url.search = `?next=${encodeURIComponent(p + request.nextUrl.search)}`;
     return NextResponse.redirect(url);
   }

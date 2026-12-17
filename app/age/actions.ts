@@ -6,7 +6,6 @@ import { createClient } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/env";
 
 export async function confirmAdult(form: FormData) {
-  if (form.get("confirm") !== "on") redirect("/watch/disclaimer?error=confirm");
   const jar = await cookies();
   jar.set(ADULT_COOKIE, "1", { maxAge: ADULT_COOKIE_MAX_AGE, path: "/", sameSite: "lax", httpOnly: true, secure: true });
 
@@ -18,6 +17,6 @@ export async function confirmAdult(form: FormData) {
       await supabase.from("profiles").update({ adult_confirmed_at: new Date().toISOString() }).eq("id", data.user.id);
     }
   }
-  const next = String(form.get("next") ?? "/watch");
-  redirect(next.startsWith("/watch") ? next : "/watch");
+  const next = String(form.get("next") ?? "/");
+  redirect(next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/age") ? next : "/");
 }
