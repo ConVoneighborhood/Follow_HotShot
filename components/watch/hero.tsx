@@ -4,7 +4,7 @@ import { duration, Lock, posterBg } from "./poster";
 import { MyListButton } from "./my-list-button";
 
 /** The big featured card at the top of the page, like a streaming app's home. */
-export function Hero({ v, playable, inList, badge }: { v: VipVideo; playable: boolean; inList: boolean; badge?: string }) {
+export function Hero({ v, playable, inList, badge, signedIn = true }: { v: VipVideo; playable: boolean; inList: boolean; badge?: string; signedIn?: boolean }) {
   const playHref = v.sample ? "/watch/premium" : playable ? `/watch/v/${v.slug}?play=1` : `/watch/v/${v.slug}`;
   return (
     <section className="mx-auto max-w-7xl px-4 pt-5 sm:px-6">
@@ -41,7 +41,7 @@ export function Hero({ v, playable, inList, badge }: { v: VipVideo; playable: bo
                   <><Lock className="h-5 w-5" /> {v.ppv_price_cents ? "Unlock" : "Get Premium"}</>
                 )}
               </Link>
-              <MyListButton videoId={v.id} inList={inList} disabled={v.sample} />
+              <MyListButton videoId={v.id} inList={inList} disabled={v.sample && signedIn} signedIn={signedIn} />
             </div>
           </div>
         </div>

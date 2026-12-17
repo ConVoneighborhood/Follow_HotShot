@@ -28,7 +28,7 @@ export default async function WatchHome() {
         <p className="mx-auto mt-4 max-w-7xl px-4 text-sm text-gold sm:px-6">You&apos;re subscribed. The premium library opens very soon.</p>
       )}
 
-      {featured && <Hero v={featured} playable={w.playable(featured)} inList={w.myList.has(featured.id)} badge={featured.sample ? "Sample" : "Featured"} />}
+      {featured && <Hero v={featured} playable={w.playable(featured)} inList={w.myList.has(featured.id)} signedIn={!!w.profile} badge={featured.sample ? "Sample" : "Featured"} />}
 
       {!subscribed && (
         <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">

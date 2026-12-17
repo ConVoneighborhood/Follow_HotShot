@@ -7,12 +7,6 @@ const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"] as const;
 
 // Reachable before the 18+ question.
 const AGE_EXEMPT = ["/age", "/auth", "/report", "/robots.txt", "/sitemap.xml"];
-// Reachable without an account: the sign-up wall itself, password reset, and the legal pages
-// (payment processors and the sign-up checkbox need these public).
-const LOGIN_EXEMPT = [
-  ...AGE_EXEMPT, "/welcome", "/login", "/signup", "/forgot-password",
-  "/terms", "/privacy", "/refunds", "/dmca", "/zero-tolerance", "/2257",
-];
 
 const matches = (path: string, list: string[]) => list.some((p) => path === p || path.startsWith(p + "/"));
 
@@ -53,10 +47,7 @@ export async function updateSession(request: NextRequest) {
   if (!matches(path, AGE_EXEMPT) && request.cookies.get(ADULT_COOKIE)?.value !== "1") {
     result = redirectTo("/age", here);
   }
-  // 2. Then sign up or log in before seeing the site.
-  else if (supabaseConfigured && !signedIn && !matches(path, LOGIN_EXEMPT)) {
-    result = redirectTo("/welcome", here);
-  }
+  // The site is open to the public after the 18+ question; signing up is optional.
   // Already signed in: skip the wall.
   else if (signedIn && (path === "/welcome" || path === "/login" || path === "/signup")) {
     const next = request.nextUrl.searchParams.get("next");

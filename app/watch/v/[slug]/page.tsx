@@ -63,7 +63,7 @@ export default async function VideoPage({ params, searchParams }: { params: Prom
             <p className="mt-1 text-sm text-mute">{[video.collection, duration(video.duration_seconds), ppv && `PPV ${ppv}`].filter(Boolean).join(" · ")}</p>
             {video.description && <p className="mt-3 max-w-3xl text-paper/85">{video.description}</p>}
           </div>
-          <MyListButton videoId={video.id} inList={w.myList.has(video.id)} className="shrink-0 text-base" />
+          <MyListButton videoId={video.id} inList={w.myList.has(video.id)} signedIn={!!w.profile} className="shrink-0 text-base" />
         </div>
       </div>
       {more.length > 0 && (

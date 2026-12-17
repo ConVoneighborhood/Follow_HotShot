@@ -46,7 +46,10 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
           </p>
         </div>
 
-        <p className="mt-5 text-center text-xs text-white/70">
+        <Link href={dest} className="mt-5 rounded-full bg-black/50 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur hover:bg-black/70">
+          Continue without an account ›
+        </Link>
+        <p className="mt-4 text-center text-xs text-white/70">
           18+ only. <Link href="/terms" className="underline">Terms</Link> · <Link href="/privacy" className="underline">Privacy</Link>
         </p>
       </div>
