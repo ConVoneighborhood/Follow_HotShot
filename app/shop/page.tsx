@@ -6,7 +6,7 @@ import { formatPrice, site, withUtm } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Shop" };
 
-const kindLabel: Record<string, string> = { book: "Book", apparel: "Apparel", music: "Music", other: "Merch" };
+const kindLabel: Record<string, string> = { book: "Book", apparel: "Apparel", music: "Music", adult_toy: "Adult Toy", other: "Merch" };
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<{ c?: string }> }) {
   const { c } = await searchParams;
@@ -17,7 +17,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   return (
     <>
       <PageHero eyebrow="Official store" title="Shop">
-        Books, music and shirts from Follow Hotshot. Books come as an instant eBook or a printed paperback or hardcover shipped
+        T-shirts, books, music and adult toys from Follow Hotshot. Books come as an instant eBook or a printed paperback or hardcover shipped
         to your door. Also tagged on Instagram{" "}
         <a href={ig} target="_blank" rel="noopener noreferrer" className="text-paper underline">@{site.instagram}</a>.
       </PageHero>

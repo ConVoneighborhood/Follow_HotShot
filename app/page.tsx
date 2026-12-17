@@ -16,6 +16,13 @@ const shelves = [
   { href: "/music", title: "Music", category: "music" as const, poster: "poster-music" },
 ];
 
+const storeAisles = [
+  { key: "apparel", title: "T-Shirts", note: "Wear it", poster: "poster-travel" },
+  { key: "book", title: "Books", note: "eBook · Paperback · Hardcover", poster: "" },
+  { key: "adult_toy", title: "Adult Toys", note: "18+", poster: "poster-music" },
+  { key: "music", title: "Music", note: "Listen", poster: "poster-animation" },
+];
+
 export default async function Home() {
   const [latest, live] = await Promise.all([getVideos(undefined, 8), getUpcomingLive(3)]);
 
@@ -49,6 +56,17 @@ export default async function Home() {
             <Link key={s.href} href={s.href} className={`poster ${s.poster} group relative flex aspect-[3/4] items-end overflow-hidden rounded-2xl p-4 sm:p-5`}>
               <span className="display text-3xl sm:text-5xl transition-transform group-hover:-translate-y-1">{s.title}</span>
               <span className="absolute right-5 top-5 text-2xl opacity-0 transition-opacity group-hover:opacity-100">→</span>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Shop" action={<Link href="/shop" className="text-sm text-mute hover:text-paper">All products →</Link>}>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {storeAisles.map((a) => (
+            <Link key={a.key} href={`/shop?c=${a.key}`} className={`poster ${a.poster} group relative flex aspect-square flex-col justify-end overflow-hidden rounded-2xl p-4 sm:p-5`}>
+              <span className="text-xs font-semibold uppercase tracking-widest text-gold">{a.note}</span>
+              <span className="display mt-1 text-3xl sm:text-4xl transition-transform group-hover:-translate-y-1">{a.title}</span>
             </Link>
           ))}
         </div>

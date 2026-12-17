@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
-export function GoogleButton({ next = "/account", label = "Continue with Google" }: { next?: string; label?: string }) {
+export function GoogleButton({ next = "/account", label = "Continue with Google", light = false }: { next?: string; label?: string; light?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   async function go() {
@@ -25,7 +25,7 @@ export function GoogleButton({ next = "/account", label = "Continue with Google"
         type="button"
         onClick={go}
         disabled={busy}
-        className="flex w-full items-center justify-center gap-3 rounded-full bg-paper px-6 py-3 font-semibold text-ink hover:bg-white disabled:opacity-60"
+        className={`flex w-full items-center justify-center gap-3 rounded-full px-6 py-3 font-semibold disabled:opacity-60 ${light ? "border border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-50" : "bg-paper text-ink hover:bg-white"}`}
       >
         <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden>
           <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
@@ -40,8 +40,12 @@ export function GoogleButton({ next = "/account", label = "Continue with Google"
   );
 }
 
-export function OrDivider() {
-  return (
+export function OrDivider({ light = false }: { light?: boolean }) {
+  return light ? (
+    <div className="my-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-neutral-400">
+      <span className="h-px flex-1 bg-neutral-200" /> or <span className="h-px flex-1 bg-neutral-200" />
+    </div>
+  ) : (
     <div className="my-6 flex items-center gap-3 text-xs uppercase tracking-widest text-mute">
       <span className="h-px flex-1 bg-line" /> or use email <span className="h-px flex-1 bg-line" />
     </div>

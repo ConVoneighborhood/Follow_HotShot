@@ -25,7 +25,7 @@ export type LiveEvent = {
   platforms: string[];
 };
 
-export type ProductCategory = "music" | "apparel" | "book" | "other";
+export type ProductCategory = "music" | "apparel" | "book" | "adult_toy" | "other";
 
 export type Variant = {
   id: string;
@@ -53,6 +53,7 @@ export const productCategories: { key: ProductCategory | "all"; label: string }[
   { key: "book", label: "Books" },
   { key: "apparel", label: "T-Shirts" },
   { key: "music", label: "Music" },
+  { key: "adult_toy", label: "Adult Toys" },
 ];
 
 const PRODUCT_COLS =

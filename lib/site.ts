@@ -14,6 +14,10 @@ export const site = {
    * and only use people with a signed model release.
    */
   gateImage: "",
+  // Sign-up wall background, shown blurred. Put files in /public/gate/ and list them here.
+  // A video wins over photos; several photos cross-fade as a slideshow. Underwear-only shots with signed model releases.
+  gateVideo: "", // e.g. "/gate/loop.mp4" (muted, loops; keep under ~8 MB)
+  gateImages: [] as string[], // e.g. ["/gate/1.jpg", "/gate/2.jpg", "/gate/3.jpg"]
   contactEmail: "", // TODO(brand): public contact / DMCA email
   // TODO(brand): fill in real profile URLs. Empty ones are hidden.
   socials: [
