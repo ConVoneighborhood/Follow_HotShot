@@ -33,7 +33,6 @@ export default async function Home() {
   const tee = tees[0];
   const album = releases.find((r) => r.slug === "paid-da-cost")!;
   const singles = releases.filter((r) => r.type === "Single");
-  const bookMail = `mailto:${site.contactEmail}?subject=${encodeURIComponent("Book a Lucrative Habits session")}`;
 
   return (
     <>
@@ -102,24 +101,6 @@ export default async function Home() {
           ))}
         </div>
       </Section>
-
-      {/* Book with Follow Hotshot */}
-      <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
-        <div className="grid overflow-hidden rounded-3xl border border-line bg-ink-2 md:grid-cols-2">
-          <Img src="/brand/book-with-hotshot.jpg" alt="Book with Follow Hotshot" className="h-full max-h-[460px] w-full object-cover" />
-          <div className="flex flex-col justify-center p-7 sm:p-12">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-gold">Book with Follow Hotshot</p>
-            <h2 className="display mt-2 text-5xl sm:text-6xl">Lucrative Habits Consulting</h2>
-            <p className="mt-4 text-lg text-paper/85">Discuss your goals to travel the world or blueprint new hustles.</p>
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              {["1 Hr Session", "2 Hr Session"].map((s) => (
-                <a key={s} href={bookMail} className="rounded-xl border border-line bg-ink px-4 py-4 text-center font-semibold hover:border-hot">{s}</a>
-              ))}
-            </div>
-            <p className="mt-4 text-sm text-mute">Email <a href={bookMail} className="underline hover:text-paper">{site.contactEmail}</a> to book.</p>
-          </div>
-        </div>
-      </section>
 
       {/* Events */}
       <Section title="Seminars & parties" action={<span className="text-sm text-gold">Coming soon</span>}>
