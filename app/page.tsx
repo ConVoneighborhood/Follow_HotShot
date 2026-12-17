@@ -37,14 +37,14 @@ export default async function Home() {
 
   return (
     <>
-      {/* Hero: Follow Hotshot himself */}
-      <section className="relative overflow-hidden border-b border-line">
-        <Img src="/brand/hotshot-green.jpg" alt="Follow Hotshot" className="absolute inset-0 h-full w-full object-cover object-top md:left-auto md:w-1/2" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10 md:bg-gradient-to-r md:from-ink md:via-ink md:via-50% md:to-ink/0" />
-        <div className="relative mx-auto flex min-h-[82vh] max-w-7xl flex-col justify-end px-4 pb-14 pt-24 sm:px-6 md:min-h-[78vh] md:justify-center">
+      {/* Hero: his globe logo, as on the original site */}
+      <section className="relative overflow-hidden border-b border-line bg-[radial-gradient(ellipse_at_top,#2a1208_0%,#0c0b0a_70%)]">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pb-14 pt-8 sm:px-6 md:min-h-[78vh] md:grid-cols-2 md:pt-14">
+          <Img src="/brand/logo.png" alt="Follow Hotshot globe logo" className="mx-auto w-[78%] max-w-[440px] drop-shadow-[0_10px_40px_rgba(255,90,31,0.35)] md:order-2 md:w-full" />
+          <div className="flex flex-col">
           <span className="mb-5 w-fit rounded-full bg-black/80 px-5 py-2 text-base font-semibold text-gold">Coming soon</span>
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-gold">Travel influencer · Recording artist · Entrepreneur</p>
-          <h1 className="display text-[19vw] leading-[0.85] sm:text-[9rem] lg:text-[11rem]">
+          <h1 className="display text-[19vw] leading-[0.85] sm:text-[8rem] lg:text-[9rem]">
             Follow<br />
             <span className="text-hot">Hotshot</span>
           </h1>
@@ -54,6 +54,7 @@ export default async function Home() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/watch" className="rounded-full bg-hot px-7 py-3.5 font-semibold text-ink hover:bg-hot-2">Watch Now</Link>
             <Link href="/shop" className="rounded-full border border-paper/40 px-7 py-3.5 font-semibold hover:border-paper">Shop</Link>
+          </div>
           </div>
         </div>
       </section>
