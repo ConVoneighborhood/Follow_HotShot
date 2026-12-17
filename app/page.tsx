@@ -37,14 +37,14 @@ export default async function Home() {
 
   return (
     <>
-      {/* Hero: his globe logo, as on the original site */}
-      <section className="relative overflow-hidden border-b border-line bg-[radial-gradient(ellipse_at_top,#2a1208_0%,#0c0b0a_70%)]">
-        <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pb-14 pt-8 sm:px-6 md:min-h-[78vh] md:grid-cols-2 md:pt-14">
-          <Img src="/brand/logo.png" alt="Follow Hotshot globe logo" className="mx-auto w-[78%] max-w-[440px] drop-shadow-[0_10px_40px_rgba(255,90,31,0.35)] md:order-2 md:w-full" />
-          <div className="flex flex-col">
+      {/* Hero: Follow Hotshot himself */}
+      <section className="relative overflow-hidden border-b border-line">
+        <Img src="/brand/hotshot-green.jpg" alt="Follow Hotshot" className="absolute inset-0 h-full w-full object-cover object-top md:left-auto md:w-1/2" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10 md:bg-gradient-to-r md:from-ink md:via-ink md:via-50% md:to-ink/0" />
+        <div className="relative mx-auto flex min-h-[82vh] max-w-7xl flex-col justify-end px-4 pb-14 pt-24 sm:px-6 md:min-h-[78vh] md:justify-center">
           <span className="mb-5 w-fit rounded-full bg-black/80 px-5 py-2 text-base font-semibold text-gold">Coming soon</span>
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-gold">Travel influencer · Recording artist · Entrepreneur</p>
-          <h1 className="display text-[19vw] leading-[0.85] sm:text-[8rem] lg:text-[9rem]">
+          <h1 className="display text-[19vw] leading-[0.85] sm:text-[9rem] lg:text-[11rem]">
             Follow<br />
             <span className="text-hot">Hotshot</span>
           </h1>
@@ -55,14 +55,20 @@ export default async function Home() {
             <Link href="/watch" className="rounded-full bg-hot px-7 py-3.5 font-semibold text-ink hover:bg-hot-2">Watch Now</Link>
             <Link href="/shop" className="rounded-full border border-paper/40 px-7 py-3.5 font-semibold hover:border-paper">Shop</Link>
           </div>
-          </div>
         </div>
       </section>
 
-      {/* Push the button: same graphic as the original site, tap to enter */}
-      <section className="mx-auto max-w-3xl px-4 pt-14 sm:px-6">
-        <Link href="/watch" aria-label="Push the button: instant access to uncensored POV content" className="group block overflow-hidden rounded-3xl border border-line transition-transform active:scale-[0.98]">
-          <Img src="/brand/push-the-button.jpg" alt="Push the button: instant access to uncensored POV content" className="w-full transition-transform duration-500 group-hover:scale-[1.03]" />
+      {/* Uncensored teaser: image is pre-blurred on disk */}
+      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
+        <Link href="/watch" className="group relative block overflow-hidden rounded-3xl border border-line">
+          <Img src="/brand/uncensored-2-blur.jpg" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent sm:bg-gradient-to-r sm:from-black/80 sm:via-black/30 sm:to-transparent" />
+          <div className="relative flex min-h-[320px] flex-col justify-end p-6 sm:min-h-[380px] sm:p-12">
+            <span className="w-fit rounded bg-hot px-2 py-1 text-xs font-bold uppercase text-ink">18+ · Subscribers</span>
+            <h2 className="display mt-3 max-w-xl text-5xl sm:text-7xl">Sexy Foreign Women <span className="text-hot">Uncensored</span></h2>
+            <p className="mt-3 max-w-md text-paper/85">Follow Hotshot as he travels the world. Watch from his point of view, uncensored.</p>
+            <span className="mt-6 w-fit rounded-full bg-white px-6 py-3 font-bold text-black group-hover:bg-white/85">Watch Now ›</span>
+          </div>
         </Link>
       </section>
 
