@@ -5,6 +5,7 @@ import { ComingSoon, VideoGrid } from "@/components/video-card";
 import { LiveList } from "@/components/live-list";
 import { EmailSignup } from "@/components/email-signup";
 import { site } from "@/lib/site";
+import { FilmStill } from "@/components/film-still";
 
 export const revalidate = 60;
 
@@ -22,7 +23,8 @@ export default async function Home() {
     <>
       {/* TODO(brand): replace gradient with a safe-for-work hero photo or clip once supplied */}
       <section className="relative overflow-hidden border-b border-line grain">
-        <div className="absolute inset-0 poster opacity-70" aria-hidden />
+        {/* Same shot as the sign-up wall, now un-blurred for signed-in visitors */}
+        {site.gateImage ? <FilmStill blurred={false} /> : <div className="absolute inset-0 poster opacity-70" aria-hidden />}
         <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-4 pb-16 pt-24 sm:px-6">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-gold">The official home of</p>
           <h1 className="display text-[18vw] sm:text-[11rem] lg:text-[13rem]">

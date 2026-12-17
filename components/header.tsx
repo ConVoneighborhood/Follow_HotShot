@@ -22,7 +22,7 @@ export async function Header() {
               Account
             </Link>
           ) : (
-            <Link href="/login" className="hidden sm:inline-block rounded-full border border-line px-4 py-2 hover:border-paper/60">
+            <Link href="/welcome?mode=login" className="hidden sm:inline-block rounded-full border border-line px-4 py-2 hover:border-paper/60">
               Login / Register
             </Link>
           )}
@@ -40,7 +40,7 @@ export async function Header() {
                 </Link>
               ))}
               {!user && (
-                <Link href="/login" className="block rounded-lg px-3 py-2 hover:bg-ink-3">
+                <Link href="/welcome?mode=login" className="block rounded-lg px-3 py-2 hover:bg-ink-3">
                   Login / Register
                 </Link>
               )}

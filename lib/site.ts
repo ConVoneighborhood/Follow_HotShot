@@ -7,6 +7,13 @@ export const site = {
   tagline: "Vlogs, travel, animation and music. On a channel nobody can take down.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://follow-hotshot.vercel.app",
   instagram: "Followhotshots",
+  /**
+   * TODO(brand): background "movie still" for the sign-up wall, e.g. "/gate/hero.jpg" in /public.
+   * Shown blurred until people sign up, then sharp on the home page.
+   * Visitors can download the file before signing up, so keep it to underwear/lingerie, never nudity,
+   * and only use people with a signed model release.
+   */
+  gateImage: "",
   contactEmail: "", // TODO(brand): public contact / DMCA email
   // TODO(brand): fill in real profile URLs. Empty ones are hidden.
   socials: [
