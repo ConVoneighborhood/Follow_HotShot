@@ -20,7 +20,9 @@ export default async function PremiumPage({ searchParams }: { searchParams: Prom
       <WatchNav active="premium" collections={w.collections} />
 
       <section className="relative overflow-hidden border-b border-line">
-        <div className="absolute inset-0 poster opacity-70" aria-hidden />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/uncensored-1-blur.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-ink/20" aria-hidden />
         <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-12 sm:px-6">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-gold">Subscribers only · 18+</p>
           <h1 className="display mt-2 text-6xl sm:text-8xl">Premium</h1>

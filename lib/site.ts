@@ -4,7 +4,7 @@
  */
 export const site = {
   name: "Follow Hotshot",
-  tagline: "Vlogs, travel, animation and music. On a channel nobody can take down.",
+  tagline: "Travel influencer, recording artist and entrepreneur. Uncensored, on a platform nobody can take down.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://follow-hotshot.vercel.app",
   instagram: "Followhotshots",
   /**
@@ -13,12 +13,13 @@ export const site = {
    * Visitors can download the file before signing up, so keep it to underwear/lingerie, never nudity,
    * and only use people with a signed model release.
    */
-  gateImage: "",
+  gateImage: "/brand/hotshot-green.jpg",
   // Sign-up wall background, shown blurred. Put files in /public/gate/ and list them here.
   // A video wins over photos; several photos cross-fade as a slideshow. Underwear-only shots with signed model releases.
   gateVideo: "", // e.g. "/gate/loop.mp4" (muted, loops; keep under ~8 MB)
-  gateImages: [] as string[], // e.g. ["/gate/1.jpg", "/gate/2.jpg", "/gate/3.jpg"]
-  contactEmail: "", // TODO(brand): public contact / DMCA email
+  gateImages: ["/brand/push-the-button.jpg", "/brand/gate-model.jpg", "/brand/cover-we-gon-f.jpg", "/brand/cover-wine-ya-body.jpg"] as string[],
+  contactEmail: "HotShotForBusiness@gmail.com",
+  logo: "/brand/logo.png",
   // TODO(brand): fill in real profile URLs. Empty ones are hidden.
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/Followhotshots", channel: "instagram" },

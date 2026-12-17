@@ -20,9 +20,10 @@ const v = (n: number, title: string, collection: string, mins: number, extra: Pa
 });
 
 export const sampleVideos: VipVideo[] = [
-  v(1, "Hotshot Uncut", "New on Follow Hotshot", 42, {
+  v(1, "Sexy Foreign Women Uncensored", "New on Follow Hotshot", 42, {
     featured: true,
-    description: "The full, uncensored series. Streaming only here, on his own platform.",
+    thumbnail_url: "/brand/push-the-button.jpg",
+    description: "Follow Hotshot as he travels the world. Watch from his point of view, uncensored. Only here, on his own platform.",
   }),
   v(2, "After Dark: Lagos", "New on Follow Hotshot", 28),
   v(3, "Room 214", "New on Follow Hotshot", 35, { ppv_price_cents: 999 }),
@@ -38,13 +39,13 @@ export const sampleVideos: VipVideo[] = [
   v(13, "Live Replay: Q&A", "Live Replays", 47),
 ];
 
-const d = (n: number, title: string, kind: Download["kind"], access: Download["access"], price: number | null): Download => ({
+const d = (n: number, title: string, kind: Download["kind"], access: Download["access"], price: number | null, cover: string | null = null): Download => ({
   id: `sample-d${n}`,
   slug: `sample-d${n}`,
   title,
   description: null,
   kind,
-  cover_url: null,
+  cover_url: cover,
   file_size_bytes: null,
   access,
   price_cents: price,
@@ -55,8 +56,9 @@ const d = (n: number, title: string, kind: Download["kind"], access: Download["a
 export const sampleDownloads: Download[] = [
   d(1, "Hotshot Uncut — Episode 1", "video", "vip", null),
   d(2, "Bali Nights (HD)", "video", "vip", 1299),
-  d(3, "The Hotshot Story", "ebook", "free", 999),
+  d(3, "How To Get Da Draws", "ebook", "member", 999, "/brand/ebook-how-to-get-da-draws.jpg"),
   d(4, "Travel Diaries Vol. 1", "ebook", "member", 1499),
   d(5, "Behind Closed Doors", "ebook", "vip", 1999),
-  d(6, "Hotshot Mixtape", "audio", "member", 799),
+  d(6, "Anhedonia (Album)", "audio", "member", 799, "/brand/album-anhedonia.jpg"),
+  d(7, "Wine Ya Body", "audio", "free", 400, "/brand/cover-wine-ya-body.jpg"),
 ];

@@ -26,7 +26,7 @@ export async function Header() {
               Login / Register
             </Link>
           )}
-          <Link href="/watch" className="rounded-full bg-hot px-4 py-2 font-semibold text-ink hover:bg-hot-2 transition-colors">
+          <Link href="/watch" className="whitespace-nowrap rounded-full bg-hot px-4 py-2 font-semibold text-ink hover:bg-hot-2 transition-colors">
             Watch Now
           </Link>
           <details className="relative lg:hidden">
