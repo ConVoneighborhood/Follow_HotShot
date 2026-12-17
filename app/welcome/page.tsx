@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FilmStill } from "@/components/film-still";
 import { LoginForm, SignupForm } from "@/components/forms/auth-forms";
 import { GoogleButton, OrDivider } from "@/components/forms/google-button";
+import { googleAuthEnabled } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Sign up or log in", robots: { index: false, follow: false } };
 
@@ -33,8 +34,12 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
             </Link>
           </div>
 
-          <GoogleButton next={next ?? "/"} label={login ? "Log in with Google" : "Sign up with Google"} />
-          <OrDivider />
+          {googleAuthEnabled && (
+            <>
+              <GoogleButton next={next ?? "/"} label={login ? "Log in with Google" : "Sign up with Google"} />
+              <OrDivider />
+            </>
+          )}
           {login ? <LoginForm next={next ?? "/"} error={error === "link" ? "That link has expired or was already used. Log in or request a new one." : undefined} /> : <SignupForm next={next ?? "/"} />}
         </div>
 

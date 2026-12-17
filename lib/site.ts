@@ -73,3 +73,10 @@ export function formatPrice(cents: number | null | undefined) {
   if (cents == null) return null;
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
 }
+
+/**
+ * Google sign-in only shows once the Google provider is switched on in Supabase
+ * (Authentication -> Sign In / Providers -> Google) AND NEXT_PUBLIC_GOOGLE_AUTH=on is set in Vercel.
+ * Otherwise Supabase rejects it with "provider is not enabled".
+ */
+export const googleAuthEnabled = process.env.NEXT_PUBLIC_GOOGLE_AUTH === "on";
