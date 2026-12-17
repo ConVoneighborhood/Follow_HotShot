@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GateBackdrop } from "@/components/gate-backdrop";
 import { GateLogin, GateSignup } from "@/components/forms/gate-forms";
-import { GoogleButton, OrDivider } from "@/components/forms/google-button";
-import { googleReady } from "@/lib/auth-providers";
+import { AppleButton, GoogleButton, OrDivider } from "@/components/forms/google-button";
+import { providersReady } from "@/lib/auth-providers";
 
 export const metadata: Metadata = { title: "Sign up or log in", robots: { index: false, follow: false } };
 
 export default async function WelcomePage({ searchParams }: { searchParams: Promise<{ next?: string; mode?: string; error?: string }> }) {
-  const [{ next, mode, error }, google] = await Promise.all([searchParams, googleReady()]);
+  const [{ next, mode, error }, providers] = await Promise.all([searchParams, providersReady()]);
   const login = mode === "login" || error === "link";
   const dest = next ?? "/";
   const q = (m: string) => `/welcome?mode=${m}${next ? `&next=${encodeURIComponent(next)}` : ""}`;
@@ -26,7 +26,10 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
           <p className="mt-1 text-sm text-neutral-500">{login ? "Welcome back." : "Free account. Takes 10 seconds."}</p>
 
           <div className="mt-6">
-            <GoogleButton light ready={google} next={dest} label="Continue with Google" />
+            <div className="space-y-3">
+              <GoogleButton light ready={providers.google} next={dest} />
+              <AppleButton light ready={providers.apple} next={dest} />
+            </div>
             <OrDivider light />
             {login ? (
               <GateLogin next={dest} error={error === "link" ? "That link has expired or was already used. Log in below." : undefined} />
