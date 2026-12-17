@@ -22,8 +22,8 @@ export function GateLogin({ next, error }: { next: string; error?: string }) {
   return (
     <form action={action} className="space-y-3">
       <input type="hidden" name="next" value={next} />
-      <label className="sr-only" htmlFor="g-email">Email</label>
-      <input id="g-email" name="email" type="email" required autoComplete="email" placeholder="Email" className={pill} />
+      <label className="sr-only" htmlFor="g-login">Username or email</label>
+      <input id="g-login" name="login" type="text" required autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="Username or email" className={pill} />
       <label className="sr-only" htmlFor="g-pass">Password</label>
       <input id="g-pass" name="password" type="password" required autoComplete="current-password" placeholder="Password" className={pill} />
       <p className="px-1 pt-1 text-sm text-neutral-600">
@@ -43,8 +43,10 @@ export function GateSignup({ next }: { next: string }) {
   return (
     <form action={action} className="space-y-3">
       <input type="hidden" name="next" value={next} />
+      <label className="sr-only" htmlFor="g-user">Username</label>
+      <input id="g-user" name="username" type="text" required minLength={3} maxLength={20} pattern="[A-Za-z0-9_.]{3,20}" title="3–20 letters, numbers, dots or underscores" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="Username" className={pill} />
       <label className="sr-only" htmlFor="g-email">Email</label>
-      <input id="g-email" name="email" type="email" required autoComplete="email" placeholder="Email" className={pill} />
+      <input id="g-email" name="email" type="email" required autoComplete="email" placeholder="Email (for password resets)" className={pill} />
       <label className="sr-only" htmlFor="g-pass">Password</label>
       <input id="g-pass" name="password" type="password" required minLength={8} autoComplete="new-password" placeholder="Password (8+ characters)" className={pill} />
       <label className="flex gap-2.5 px-1 pt-1 text-sm text-neutral-600">

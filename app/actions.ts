@@ -48,17 +48,28 @@ export async function subscribe(_prev: FormState, form: FormData): Promise<FormS
   return { ok: true, message: "You're on the list. Watch your inbox for new drops and live alerts." };
 }
 
+const USERNAME_RE = /^[a-z0-9_.]{3,20}$/;
+const LOOKUP_KEY = process.env.USERNAME_LOOKUP_KEY ?? "";
+
 export async function signIn(_prev: FormState, form: FormData): Promise<FormState> {
   if (!supabaseConfigured) return notReady;
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({
-    email: String(form.get("email") ?? "").trim(),
-    password: String(form.get("password") ?? ""),
-  });
+  const login = String(form.get("login") ?? form.get("email") ?? "").trim();
+  const wrong = { ok: false, message: "That username/email and password don't match. Forgot your password? Use the link below." } as const;
+
+  // Username or email: usernames are looked up server-side (the lookup needs the server-only key).
+  let email = login;
+  if (!login.includes("@")) {
+    if (!LOOKUP_KEY) return { ok: false, message: "Username login isn't switched on yet. Use your email for now." };
+    const { data } = await supabase.rpc("email_for_username", { p_username: login.toLowerCase(), p_key: LOOKUP_KEY });
+    if (!data) return wrong;
+    email = data as string;
+  }
+  const { error } = await supabase.auth.signInWithPassword({ email, password: String(form.get("password") ?? "") });
   if (error) {
     if (error.code === "email_not_confirmed")
       return { ok: false, message: "This account hasn't been confirmed yet. Contact support and we'll switch it on." };
-    return { ok: false, message: "That email and password don't match. Forgot your password? Use the link below." };
+    return wrong;
   }
   redirect(safeNext(form.get("next")));
 }
@@ -68,16 +79,27 @@ export async function signUp(_prev: FormState, form: FormData): Promise<FormStat
   const email = String(form.get("email") ?? "").trim();
   const password = String(form.get("password") ?? "");
   const displayName = String(form.get("display_name") ?? "").trim().slice(0, 40);
+  const usernameRaw = form.get("username");
+  const username = String(usernameRaw ?? "").trim().toLowerCase();
+  if (usernameRaw !== null && !USERNAME_RE.test(username))
+    return { ok: false, message: "Usernames are 3–20 characters: letters, numbers, dots or underscores." };
   if (!EMAIL_RE.test(email)) return { ok: false, message: "Enter a valid email address." };
   if (password.length < 8) return { ok: false, message: "Use at least 8 characters for your password." };
   if (form.get("terms") !== "on") return { ok: false, message: "Please accept the Terms and Privacy Policy." };
 
   const supabase = await createClient();
+  if (username && LOOKUP_KEY) {
+    const { data: taken } = await supabase.rpc("username_taken", { p_username: username, p_key: LOOKUP_KEY });
+    if (taken) return { ok: false, message: `@${username} is taken. Try another username.` };
+  }
+  const meta: Record<string, string> = {};
+  if (displayName) meta.display_name = displayName;
+  if (username) meta.username = username;
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      data: displayName ? { display_name: displayName } : undefined,
+      data: Object.keys(meta).length ? meta : undefined,
       emailRedirectTo: `${await siteOrigin()}/auth/confirm?next=${encodeURIComponent(safeNext(form.get("next")))}`,
     },
   });

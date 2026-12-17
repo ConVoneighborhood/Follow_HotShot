@@ -3,12 +3,12 @@ import Link from "next/link";
 import { GateBackdrop } from "@/components/gate-backdrop";
 import { GateLogin, GateSignup } from "@/components/forms/gate-forms";
 import { GoogleButton, OrDivider } from "@/components/forms/google-button";
-import { googleAuthEnabled } from "@/lib/site";
+import { googleReady } from "@/lib/auth-providers";
 
 export const metadata: Metadata = { title: "Sign up or log in", robots: { index: false, follow: false } };
 
 export default async function WelcomePage({ searchParams }: { searchParams: Promise<{ next?: string; mode?: string; error?: string }> }) {
-  const { next, mode, error } = await searchParams;
+  const [{ next, mode, error }, google] = await Promise.all([searchParams, googleReady()]);
   const login = mode === "login" || error === "link";
   const dest = next ?? "/";
   const q = (m: string) => `/welcome?mode=${m}${next ? `&next=${encodeURIComponent(next)}` : ""}`;
@@ -26,12 +26,8 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
           <p className="mt-1 text-sm text-neutral-500">{login ? "Welcome back." : "Free account. Takes 10 seconds."}</p>
 
           <div className="mt-6">
-            {googleAuthEnabled && (
-              <>
-                <GoogleButton light next={dest} label="Continue with Google" />
-                <OrDivider light />
-              </>
-            )}
+            <GoogleButton light ready={google} next={dest} label="Continue with Google" />
+            <OrDivider light />
             {login ? (
               <GateLogin next={dest} error={error === "link" ? "That link has expired or was already used. Log in below." : undefined} />
             ) : (
