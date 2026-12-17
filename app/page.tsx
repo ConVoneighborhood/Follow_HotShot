@@ -58,17 +58,10 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Uncensored teaser: image is pre-blurred on disk */}
-      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
-        <Link href="/watch" className="group relative block overflow-hidden rounded-3xl border border-line">
-          <Img src="/brand/uncensored-2-blur.jpg" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent sm:bg-gradient-to-r sm:from-black/80 sm:via-black/30 sm:to-transparent" />
-          <div className="relative flex min-h-[320px] flex-col justify-end p-6 sm:min-h-[380px] sm:p-12">
-            <span className="w-fit rounded bg-hot px-2 py-1 text-xs font-bold uppercase text-ink">18+ · Subscribers</span>
-            <h2 className="display mt-3 max-w-xl text-5xl sm:text-7xl">Sexy Foreign Women <span className="text-hot">Uncensored</span></h2>
-            <p className="mt-3 max-w-md text-paper/85">Follow Hotshot as he travels the world. Watch from his point of view, uncensored.</p>
-            <span className="mt-6 w-fit rounded-full bg-white px-6 py-3 font-bold text-black group-hover:bg-white/85">Watch Now ›</span>
-          </div>
+      {/* Push the button: same graphic as the original site, tap to enter */}
+      <section className="mx-auto max-w-3xl px-4 pt-14 sm:px-6">
+        <Link href="/watch" aria-label="Push the button: instant access to uncensored POV content" className="group block overflow-hidden rounded-3xl border border-line transition-transform active:scale-[0.98]">
+          <Img src="/brand/push-the-button.jpg" alt="Push the button: instant access to uncensored POV content" className="w-full transition-transform duration-500 group-hover:scale-[1.03]" />
         </Link>
       </section>
 
