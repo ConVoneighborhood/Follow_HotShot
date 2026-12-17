@@ -24,6 +24,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-hot text-ink px-3 py-2 rounded">
           Skip to content
         </a>
+        <div role="status" className="bg-[#8a1c12] px-4 py-3 text-center text-sm font-semibold leading-snug text-white sm:text-base">
+          Coming soon: Follow Hotshot is launching in phases. New videos, Premium and the store are on the way.
+        </div>
         <Header />
         <main id="main" className="flex-1">
           {children}

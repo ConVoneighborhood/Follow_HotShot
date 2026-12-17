@@ -33,6 +33,7 @@ export default async function Home() {
         {/* Same shot as the sign-up wall, now un-blurred for signed-in visitors */}
         {site.gateImage ? <FilmStill blurred={false} /> : <div className="absolute inset-0 poster opacity-70" aria-hidden />}
         <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-4 pb-16 pt-24 sm:px-6">
+          <span className="mb-5 w-fit rounded-full bg-black/80 px-5 py-2 text-base font-semibold text-gold">Coming soon</span>
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-gold">The official home of</p>
           <h1 className="display text-[18vw] sm:text-[11rem] lg:text-[13rem]">
             Follow<br />
