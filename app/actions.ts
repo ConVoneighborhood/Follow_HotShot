@@ -55,7 +55,11 @@ export async function signIn(_prev: FormState, form: FormData): Promise<FormStat
     email: String(form.get("email") ?? "").trim(),
     password: String(form.get("password") ?? ""),
   });
-  if (error) return { ok: false, message: "That email and password don't match." };
+  if (error) {
+    if (error.code === "email_not_confirmed")
+      return { ok: false, message: "This account hasn't been confirmed yet. Contact support and we'll switch it on." };
+    return { ok: false, message: "That email and password don't match. Forgot your password? Use the link below." };
+  }
   redirect(safeNext(form.get("next")));
 }
 
@@ -77,8 +81,14 @@ export async function signUp(_prev: FormState, form: FormData): Promise<FormStat
       emailRedirectTo: `${await siteOrigin()}/auth/confirm?next=${encodeURIComponent(safeNext(form.get("next")))}`,
     },
   });
-  if (error) return { ok: false, message: error.message };
+  if (error) {
+    if (error.code === "user_already_exists") return { ok: false, message: "That email already has an account. Tap Log in above." };
+    return { ok: false, message: error.message };
+  }
   if (data.session) redirect(safeNext(form.get("next")));
+  // Supabase hides existing accounts by returning a user with no identities.
+  if (data.user && data.user.identities?.length === 0)
+    return { ok: false, message: "That email already has an account. Tap Log in above." };
   return { ok: true, message: `Check ${email} for a link to confirm your account.` };
 }
 

@@ -4,9 +4,9 @@ import { site } from "@/lib/site";
  * The "movie shot" background. Uses site.gateImage when set; until then a cinematic placeholder.
  * blurred=true for the sign-up wall, false once signed in.
  */
-export function FilmStill({ blurred }: { blurred: boolean }) {
+export function FilmStill({ blurred, fixed = false }: { blurred: boolean; fixed?: boolean }) {
   return (
-    <div className="absolute inset-0 overflow-hidden bg-ink" aria-hidden>
+    <div className={`${fixed ? "fixed" : "absolute"} inset-0 overflow-hidden bg-ink`} aria-hidden>
       {site.gateImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img

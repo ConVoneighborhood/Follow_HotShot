@@ -15,7 +15,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
   return (
     // Full screen: the site stays hidden behind the blur until they're signed in.
     <div className="fixed inset-0 z-50 overflow-y-auto">
-      <FilmStill blurred />
+      <FilmStill blurred fixed />
       <div className="relative flex min-h-full flex-col items-center justify-center px-4 py-[10vh]">
         <p className="display text-center text-4xl sm:text-5xl">
           Follow <span className="text-hot">Hotshot</span>
