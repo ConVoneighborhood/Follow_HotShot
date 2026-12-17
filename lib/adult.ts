@@ -1,6 +1,6 @@
 /** Shared settings for the 18+ subscriber area (/watch). Safe to import from proxy, server and client. */
 export const ADULT_COOKIE = "fh_18";
-export const ADULT_COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // ask again every 30 days
+// No max age: the 18+ answer lasts until the browser is closed, so the question is asked on every new visit.
 
 /**
  * Master switch for the adult library. Keep it OFF until compliance is done:
