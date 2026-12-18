@@ -9,7 +9,7 @@ export const revalidate = 60;
 export const metadata: Metadata = { title: "Music" };
 
 export default async function MusicPage() {
-  const albums = releases.filter((r) => r.type === "Album");
+  const albums = releases.filter((r) => r.type === "Album" && r.slug !== "anhedonia");
   const singles = releases.filter((r) => r.type === "Single");
   const videos = await getVideos("music", 12);
 
